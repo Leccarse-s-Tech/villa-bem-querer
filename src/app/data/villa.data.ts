@@ -5,23 +5,10 @@ export interface PhotoAsset {
   readonly height: number;
 }
 
-export interface EditorialItem {
+export interface ShowcaseSlide {
   readonly title: string;
   readonly description: string;
-}
-
-export interface BotanicalSuite {
-  readonly name: string;
-  readonly whatsappUrl: string;
-}
-
-export interface MosaicExperience {
   readonly photo: PhotoAsset;
-  readonly handNote: string;
-  readonly title: string;
-  readonly description: string;
-  readonly wide: boolean;
-  readonly row: 1 | 2;
 }
 
 export interface GuestReview {
@@ -47,11 +34,9 @@ export const VILLA_INFO = {
   emailHref: 'mailto:villabemquerer@gmail.com',
   checkIn: '15:00',
   checkOut: '11:00',
-  suiteSharedNote:
-    'Quartos limpos e silenciosos, estacionamento privativo, Wi-Fi gratuito e café da manhã incluído.',
-  dailyRateLine: 'Diárias a partir de R$ 390 com café da manhã incluído.',
-  bookingLine:
-    'Hospedagem, refeições, Day Spa e eventos funcionam sob combinação prévia no WhatsApp.',
+  suiteSummary:
+    'Quartos silenciosos em meio ao jardim, com estacionamento privativo, Wi-Fi e café da manhã.',
+  visitRateAndBooking: 'Diárias a partir de R$ 390, com atendimento sob reserva prévia.',
   rating: '4.9',
   reviewCount: 160,
   mapsUrl:
@@ -64,60 +49,11 @@ export const VILLA_INFO = {
   linktreeUrl: 'https://linktr.ee/villabemquerer',
 } as const;
 
-export const BOTANICAL_SUITES: readonly BotanicalSuite[] = [
-  {
-    name: 'Lavanda',
-    whatsappUrl:
-      WHATSAPP_BASE +
-      encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Lavanda na Villa Bem Querer.',
-      ),
-  },
-  {
-    name: 'Camomila',
-    whatsappUrl:
-      WHATSAPP_BASE +
-      encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Camomila na Villa Bem Querer.',
-      ),
-  },
-  {
-    name: 'Girassol externo',
-    whatsappUrl:
-      WHATSAPP_BASE +
-      encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para o Girassol externo na Villa Bem Querer.',
-      ),
-  },
-  {
-    name: 'Suíte',
-    whatsappUrl:
-      WHATSAPP_BASE +
-      encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Suíte na Villa Bem Querer.',
-      ),
-  },
-];
-
-export const TABLE_MOMENTS: readonly EditorialItem[] = [
-  {
-    title: 'Café da manhã',
-    description: 'Pães feitos aqui e bolo de fubá quentinho acompanhando o canto dos pássaros.',
-  },
-  {
-    title: 'Noite da pizza',
-    description:
-      'Massa napolitana de fermentação natural assada na hora para dividir com um bom vinho.',
-  },
-  {
-    title: 'Chopp da casa',
-    description: 'Receitas próprias brassadas por mim aqui na Villa, servidas bem geladas à mesa.',
-  },
-  {
-    title: 'Fogão a lenha e noites especiais',
-    description:
-      'Almoços fartos, massas frescas e noite do hambúrguer combinados direto com a gente.',
-  },
+export const SUITE_NAMES: readonly string[] = [
+  'Lavanda',
+  'Camomila',
+  'Girassol externo',
+  'Suíte',
 ];
 
 export const PHOTOS = {
@@ -151,11 +87,17 @@ export const PHOTOS = {
     width: 1204,
     height: 1400,
   },
-  verandaGarden: {
-    src: 'assets/images/varanda-jardim-caminho-pedras-mairipora.webp',
-    alt: 'Varanda rústica em pedra com jardim verde, bicicleta decorada e caminho de pedras no gramado da hospedaria',
-    width: 1280,
-    height: 1600,
+  verandaTable: {
+    src: 'assets/images/mesa-posta-varanda-croche-villa-bem-querer.webp',
+    alt: 'Mesa posta na varanda com toalha de crochê, taças, pratos estampados e frutas frescas na Villa Bem Querer',
+    width: 1500,
+    height: 740,
+  },
+  suiteWelcome: {
+    src: 'assets/images/suite-madeira-vinho-frutas-villa-bem-querer.webp',
+    alt: 'Suíte de madeira preparada com vinho, taças, velas, toalhas e bandeja de frutas frescas na Villa Bem Querer',
+    width: 1552,
+    height: 880,
   },
   forestLake: {
     src: 'assets/images/lago-natural-mata-serra-da-cantareira.webp',
@@ -163,9 +105,9 @@ export const PHOTOS = {
     width: 1380,
     height: 1270,
   },
-  whiteFlowersWall: {
-    src: 'assets/images/flores-brancas-muro-ocre-jardim.webp',
-    alt: 'Flores brancas crescendo junto ao muro ocre no jardim da Villa Bem Querer',
+  verandaGarden: {
+    src: 'assets/images/varanda-jardim-caminho-pedras-mairipora.webp',
+    alt: 'Varanda rústica em pedra com jardim verde, bicicleta decorada e caminho de pedras no gramado da hospedaria',
     width: 1280,
     height: 1600,
   },
@@ -175,40 +117,59 @@ export const PHOTOS = {
     width: 1280,
     height: 1600,
   },
+  butterflyVeranda: {
+    src: 'assets/images/borboleta-varanda-natureza-villa-bem-querer.webp',
+    alt: 'Borboleta nativa da Serra da Cantareira pousada sobre a mesa de madeira da varanda na Villa Bem Querer',
+    width: 1280,
+    height: 720,
+  },
 } as const satisfies Record<string, PhotoAsset>;
 
-export const MOSAIC_EXPERIENCES: readonly MosaicExperience[] = [
+export const TABLE_SHOWCASE: readonly ShowcaseSlide[] = [
   {
+    title: 'Forno da casa, pães e noite da pizza',
+    description:
+      'Começamos o dia com pães feitos aqui e bolo de fubá quentinho, e à noite assamos bruschettas e pizza napolitana de fermentação natural.',
+    photo: PHOTOS.crochetTable,
+  },
+  {
+    title: 'Mesa na varanda, vinhos e chopp próprio',
+    description:
+      'Servimos almoços de fogão a lenha, massas frescas, noite do hambúrguer e o chopp que eu mesmo brasso aqui na Villa.',
+    photo: PHOTOS.verandaTable,
+  },
+  {
+    title: 'Vinho, frutas e recepção sob medida',
+    description:
+      'Preparamos frutas frescas, velas e garrafas selecionadas para comemorações a dois e fins de semana especiais.',
+    photo: PHOTOS.suiteWelcome,
+  },
+];
+
+export const NATURE_SHOWCASE: readonly ShowcaseSlide[] = [
+  {
+    title: 'Lago natural e caminhadas na mata',
+    description:
+      'Trilhas leves entre as árvores da Cantareira, beira do lago para pescar com calma e ar fresco o dia inteiro.',
     photo: PHOTOS.forestLake,
-    handNote: 'pé no mato',
-    title: 'Lago, trilhas e pomar',
-    description: 'Caminhadas sob a mata, pesca tranquila e sombra para ler ou cochilar.',
-    wide: true,
-    row: 1,
   },
   {
-    photo: PHOTOS.whiteFlowersWall,
-    handNote: 'para cuidar do corpo',
-    title: 'Day Spa e massagens',
-    description: 'Tratamentos corporais reservados para soltar o cansaço da semana.',
-    wide: false,
-    row: 1,
-  },
-  {
+    title: 'Varanda de pedra, redes e jardim',
+    description:
+      'Caminhos de pedra pelo gramado e varanda coberta para ler, prosear ou reservar uma massagem do nosso Day Spa.',
     photo: PHOTOS.verandaGarden,
-    handNote: 'no seu tempo',
-    title: 'Varanda e jardim',
-    description: 'Caminhos de pedra, flores tropicais e cantinhos tranquilos para prosear.',
-    wide: false,
-    row: 2,
   },
   {
+    title: 'Pomar ensolarado e encontros no verde',
+    description:
+      'Gramado aberto entre árvores frutíferas onde também recebemos pequenos encontros de família e comemorações íntimas.',
     photo: PHOTOS.orchardForest,
-    handNote: 'com quem você ama',
-    title: 'Eventos exclusivos',
-    description: 'Comemorações intimistas e encontros de família preparados sob medida.',
-    wide: true,
-    row: 2,
+  },
+  {
+    title: 'Natureza viva pousando à mesa',
+    description:
+      'Pássaros, borboletas e flores tropicais visitam a varanda todos os dias e mudam o ritmo de quem chega da cidade.',
+    photo: PHOTOS.butterflyVeranda,
   },
 ];
 

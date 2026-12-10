@@ -1,7 +1,12 @@
-<section id="mesa" appScrollSection class="forest-immersion relative overflow-x-clip text-[#F6F3EC]">
+<section
+  id="mesa"
+  #runway
+  class="forest-immersion showcase-runway-3 relative text-[#F6F3EC]"
+  [class.showcase-interactive]="isInteractive()"
+>
   <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#E6EDE3]" aria-hidden="true">
-    <svg viewBox="0 0 1440 36" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
-      <path d="M0,16 C280,34 580,2 900,18 C1160,32 1320,12 1440,20 L1440,36 L0,36 Z" fill="#162A1D" />
+    <svg viewBox="0 0 1440 34" preserveAspectRatio="none" class="sierra-divider">
+      <path d="M0,16 C280,32 580,2 900,18 C1160,30 1320,12 1440,18 L1440,34 L0,34 Z" fill="#162A1D" />
     </svg>
   </div>
 
@@ -10,57 +15,120 @@
     <div class="oven-glow-drift absolute -inset-12"></div>
   </div>
 
-  <div class="relative z-10 mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-14">
-    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-      <div class="flex min-w-0 justify-center lg:col-span-5 lg:justify-start">
-        <div class="table-brush-drift relative w-full max-w-[380px]">
-          <svg
-            viewBox="0 0 540 540"
-            aria-hidden="true"
-            class="pointer-events-none absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)]"
-          >
-            <path
-              d="M72 64 C190 28 360 32 476 74 C506 196 502 356 468 474 C346 508 188 504 68 470 C36 352 40 190 72 64 Z"
-              fill="#F4BD58"
-              fill-opacity="0.11"
-            />
-            <circle cx="46" cy="112" r="5" fill="#F4BD58" fill-opacity="0.28" />
-            <circle cx="496" cy="426" r="6" fill="#C85A2B" fill-opacity="0.34" />
-            <circle cx="482" cy="96" r="3.5" fill="#F4BD58" fill-opacity="0.26" />
-          </svg>
+  <div class="showcase-sticky relative z-10 py-12 lg:py-8">
+    <div class="mx-auto w-full max-w-[1760px] px-4 sm:px-6 lg:px-10">
+      <div class="showcase-layout-grid grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div class="min-w-0 lg:col-span-4">
+          <p class="font-hand hand-warm-dark">direto da nossa cozinha</p>
+          <h2 class="section-heading mt-1 text-[#F6F3EC]">
+            Pão saindo do forno, pizza na hora e chopp feito aqui.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#D7E2D6] sm:text-base">
+            A comida faz parte da estadia: tudo é preparado com calma na cozinha da pousada.
+          </p>
 
-          <img
-            [src]="tablePhoto.src"
-            [alt]="tablePhoto.alt"
-            [width]="tablePhoto.width"
-            [height]="tablePhoto.height"
-            loading="lazy"
-            decoding="async"
-            class="watercolor-mask-table analog-photo relative z-10 block aspect-square w-full scale-[1.04] object-cover object-[46%_42%]"
-          />
-        </div>
-      </div>
+          <div class="showcase-accordion-desktop mt-7 flex-col gap-3">
+            @for (slide of slides; track slide.title; let i = $index) {
+              <button
+                type="button"
+                (click)="selectSlide(i)"
+                [attr.aria-expanded]="activeIndex() === i"
+                class="w-full cursor-pointer rounded-[16px] border text-left transition-all duration-300"
+                [class.border-[#F4BD58]/70]="activeIndex() === i"
+                [class.bg-[#203828]]="activeIndex() === i"
+                [class.p-5]="activeIndex() === i"
+                [class.shadow-[0_18px_36px_-22px_rgba(6,14,9,0.75)]]="activeIndex() === i"
+                [class.border-[#F6F3EC]/16]="activeIndex() !== i"
+                [class.bg-[#1C3223]/75]="activeIndex() !== i"
+                [class.px-5]="activeIndex() !== i"
+                [class.py-3.5]="activeIndex() !== i"
+                [class.hover:border-[#F4BD58]/40]="activeIndex() !== i"
+              >
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-editorial text-[1.25rem] font-medium leading-snug text-[#F6F3EC]">
+                    {{ slide.title }}
+                  </h3>
+                  <span
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs transition-transform duration-300"
+                    [class.border-[#F4BD58]]="activeIndex() === i"
+                    [class.text-[#F4BD58]]="activeIndex() === i"
+                    [class.rotate-45]="activeIndex() === i"
+                    [class.border-[#F6F3EC]/30]="activeIndex() !== i"
+                    [class.text-[#D7E2D6]]="activeIndex() !== i"
+                    aria-hidden="true"
+                  >
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                      <path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </div>
 
-      <div class="min-w-0 lg:col-span-7">
-        <p class="font-hand hand-warm-dark">direto da nossa cozinha</p>
-        <h2 class="section-heading mt-1 max-w-[20ch] text-[#F6F3EC]">
-          Pão saindo do forno, pizza na hora e chopp feito aqui.
-        </h2>
-        <p class="mt-3 max-w-[54ch] text-sm leading-relaxed text-[#D7E2D6] sm:text-base">
-          A comida faz parte da estadia: tudo é preparado com calma na cozinha da pousada.
-        </p>
+                @if (activeIndex() === i) {
+                  <p class="mt-2.5 text-sm leading-relaxed text-[#D7E2D6]">
+                    {{ slide.description }}
+                  </p>
+                  <div class="mt-4 h-[2px] w-full overflow-hidden rounded-full bg-[#F6F3EC]/15" aria-hidden="true">
+                    <div class="showcase-progress-fill h-full w-full bg-[#F4BD58]"></div>
+                  </div>
+                }
+              </button>
+            }
 
-        <div class="mt-6 grid grid-cols-1 gap-x-9 gap-y-5 sm:grid-cols-2">
-          @for (moment of moments; track moment.title) {
-            <div class="min-w-0 border-b border-dashed border-[rgba(244,189,88,0.28)] pb-4">
-              <h3 class="font-editorial text-[1.35rem] font-medium leading-snug text-[#F6F3EC]">
-                {{ moment.title }}
-              </h3>
-              <p class="mt-1.5 text-sm leading-relaxed text-[#D7E2D6]">
-                {{ moment.description }}
-              </p>
+            <div class="mt-2 flex items-center gap-2">
+              <button
+                type="button"
+                (click)="stepSlide(-1)"
+                aria-label="Destaque anterior da cozinha"
+                class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F6F3EC]/25 bg-[#1C3223] text-[#F6F3EC] transition-colors hover:border-[#F4BD58] hover:text-[#F4BD58]"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 8.5L7 4.5L11 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                (click)="stepSlide(1)"
+                aria-label="Próximo destaque da cozinha"
+                class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F6F3EC]/25 bg-[#1C3223] text-[#F6F3EC] transition-colors hover:border-[#F4BD58] hover:text-[#F4BD58]"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M3 5.5L7 9.5L11 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
             </div>
-          }
+          </div>
+        </div>
+
+        <div class="showcase-stage-col min-w-0 lg:col-span-8">
+          <div class="showcase-stage showcase-stage-dark">
+            @for (slide of slides; track slide.photo.src; let i = $index) {
+              <article
+                class="showcase-layer overflow-hidden rounded-[18px] border border-[#F4BD58]/18 bg-[#1C3223]"
+                [class.is-active]="activeIndex() === i"
+              >
+                <img
+                  [src]="slide.photo.src"
+                  [alt]="slide.photo.alt"
+                  [width]="slide.photo.width"
+                  [height]="slide.photo.height"
+                  loading="lazy"
+                  decoding="async"
+                  class="analog-photo block aspect-[16/10] w-full object-cover"
+                  [class.object-[46%_44%]]="i === 0"
+                  [class.object-[48%_52%]]="i === 1"
+                  [class.object-center]="i === 2"
+                />
+                <div class="showcase-card-copy p-4 sm:p-5">
+                  <p class="font-editorial text-[1.35rem] font-medium leading-snug text-[#F6F3EC]">
+                    {{ slide.title }}
+                  </p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[#D7E2D6]">
+                    {{ slide.description }}
+                  </p>
+                </div>
+              </article>
+            }
+          </div>
         </div>
       </div>
     </div>
