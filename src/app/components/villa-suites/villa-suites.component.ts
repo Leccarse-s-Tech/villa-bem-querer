@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { PHOTOS, SUITE_NAMES } from '../../data/villa.data';
+import { Component, signal } from '@angular/core';
+import { BOTANICAL_SUITES, PHOTOS, VILLA_INFO } from '../../data/villa.data';
 import { ScrollSectionDirective } from '../../directives/scroll-driven.directive';
 
 @Component({
@@ -9,7 +9,13 @@ import { ScrollSectionDirective } from '../../directives/scroll-driven.directive
   templateUrl: './villa-suites.component.html',
 })
 export class VillaSuitesComponent {
+  readonly info = VILLA_INFO;
   readonly poolPhoto = PHOTOS.poolChalet;
   readonly botanicalPhoto = PHOTOS.heliconia;
-  readonly suites = SUITE_NAMES;
+  readonly suites = BOTANICAL_SUITES;
+  readonly activeIndex = signal(0);
+
+  selectSuite(index: number): void {
+    this.activeIndex.set(index);
+  }
 }

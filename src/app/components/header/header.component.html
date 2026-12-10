@@ -1,22 +1,41 @@
-<header class="sticky top-0 z-40 overflow-x-clip border-b border-[#C7B69B] bg-[#F5EFE4]/90 backdrop-blur-md">
+<header
+  class="fixed inset-x-0 top-0 z-40 overflow-x-clip transition-colors duration-300"
+  [class.bg-[#F6F3EC]/92]="scrolled()"
+  [class.backdrop-blur-md]="scrolled()"
+  [class.border-b]="scrolled()"
+  [class.border-[#294734]/15]="scrolled()"
+  [class.shadow-xs]="scrolled()"
+>
   <div class="scroll-progress-bar" aria-hidden="true"></div>
-  <div class="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-8 lg:px-14">
+  <div class="mx-auto flex h-[66px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[74px] sm:px-8 lg:px-14">
     <a
       href="#topo"
-      class="font-editorial shrink-0 whitespace-nowrap text-[1.22rem] font-semibold tracking-[-0.015em] text-[#261F1B] transition-colors hover:text-[#A83B2B] sm:text-[1.6rem]"
+      class="font-editorial shrink-0 whitespace-nowrap text-[1.24rem] font-semibold tracking-[-0.015em] transition-colors sm:text-[1.55rem]"
+      [class.text-[#F6F3EC]]="!scrolled()"
+      [class.hover:text-[#F0C165]]="!scrolled()"
+      [class.text-[#162A1D]]="scrolled()"
+      [class.hover:text-[#27636B]]="scrolled()"
     >
       {{ info.name }}
     </a>
     <nav aria-label="Navegação principal" class="flex shrink-0 items-center gap-4 sm:gap-7">
       <a
         href="#a-vila"
-        class="hidden whitespace-nowrap text-sm font-medium text-[#261F1B] transition-colors hover:text-[#A83B2B] min-[420px]:inline-flex"
+        class="hidden whitespace-nowrap text-sm font-medium transition-colors min-[420px]:inline-flex"
+        [class.text-[#F6F3EC]]="!scrolled()"
+        [class.hover:text-[#F0C165]]="!scrolled()"
+        [class.text-[#162A1D]]="scrolled()"
+        [class.hover:text-[#27636B]]="scrolled()"
       >
         A Vila
       </a>
       <a
         href="#visite"
-        class="hidden whitespace-nowrap text-sm font-medium text-[#261F1B] transition-colors hover:text-[#A83B2B] min-[420px]:inline-flex"
+        class="hidden whitespace-nowrap text-sm font-medium transition-colors min-[420px]:inline-flex"
+        [class.text-[#F6F3EC]]="!scrolled()"
+        [class.hover:text-[#F0C165]]="!scrolled()"
+        [class.text-[#162A1D]]="scrolled()"
+        [class.hover:text-[#27636B]]="scrolled()"
       >
         Visite
       </a>
@@ -24,7 +43,13 @@
         [href]="info.whatsappUrl"
         target="_blank"
         rel="noopener noreferrer"
-        class="cta-terracotta inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium tracking-[0.01em] sm:px-5 sm:py-2.5 sm:text-sm"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold tracking-[0.01em] transition-colors sm:px-5 sm:py-2.5 sm:text-sm"
+        [class.bg-[#F6F3EC]]="!scrolled()"
+        [class.text-[#162A1D]]="!scrolled()"
+        [class.hover:bg-[#F0C165]]="!scrolled()"
+        [class.bg-[#162A1D]]="scrolled()"
+        [class.text-[#F6F3EC]]="scrolled()"
+        [class.hover:bg-[#294734]]="scrolled()"
       >
         Reservar
       </a>

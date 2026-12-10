@@ -10,29 +10,52 @@ export interface EditorialItem {
   readonly description: string;
 }
 
+export interface BotanicalSuite {
+  readonly name: string;
+  readonly swatch: string;
+  readonly whatsappUrl: string;
+}
+
+export interface NaturePillar {
+  readonly title: string;
+  readonly description: string;
+  readonly variant: 'sage' | 'forest' | 'sun';
+}
+
+export interface AlbumSlide {
+  readonly photo: PhotoAsset;
+  readonly objectPosition: string;
+  readonly tiltClass: string;
+  readonly arched: boolean;
+}
+
 export interface GuestReview {
   readonly author: string;
   readonly text: string;
 }
 
+const WHATSAPP_BASE = 'https://api.whatsapp.com/send?1=pt&phone=5511975436980&text=';
+
 export const VILLA_INFO = {
   name: 'Villa Bem Querer',
-  subtitle: 'Hospedaria artesanal na Serra da Cantareira, Mairiporã, SP',
   hosts: 'Renato e Carol',
   address: 'R. Torajiro Torigoe, 73 - Mairiporã, SP, 07636-550',
-  locationNote: 'Serra da Cantareira, a menos de uma hora de São Paulo e cerca de 36 km de Guarulhos',
+  distanceNote: 'A menos de uma hora de São Paulo e cerca de 36 km de Guarulhos.',
   phoneDisplay: '(11) 97543-6980',
   phoneHref: 'tel:+5511975436980',
   whatsappUrl:
-    'https://api.whatsapp.com/send?1=pt&phone=5511975436980&text=Ol%C3%A1%2C%20Renato%20e%20Carol!%20Gostaria%20de%20consultar%20disponibilidade%20na%20Villa%20Bem%20Querer.',
+    WHATSAPP_BASE +
+    encodeURIComponent(
+      'Olá, Renato e Carol! Gostaria de consultar disponibilidade na Villa Bem Querer.',
+    ),
   email: 'villabemquerer@gmail.com',
   emailHref: 'mailto:villabemquerer@gmail.com',
   checkIn: '15:00',
   checkOut: '11:00',
-  dailyRateText:
-    'Diárias a partir de R$ 390 com café da manhã caseiro. Consulte datas e pacotes direto no WhatsApp.',
-  bookingDirective:
-    'Hospedagem, refeições artesanais, Day Spa e eventos exclusivos funcionam mediante reserva prévia.',
+  suiteSharedNote:
+    'Quartos silenciosos, estacionamento privativo, Wi-Fi gratuito e café da manhã incluído na estadia.',
+  dailyRateLine: 'Diárias a partir de R$ 390 com café da manhã incluído.',
+  bookingLine: 'Hospedagem, refeições, Day Spa e eventos funcionam sob reserva prévia.',
   rating: '4.9',
   reviewCount: 160,
   mapsUrl:
@@ -45,61 +68,165 @@ export const VILLA_INFO = {
   linktreeUrl: 'https://linktr.ee/villabemquerer',
 } as const;
 
-export const MARQUEE_THEMES: readonly string[] = [
-  'Hospedaria na Serra',
-  'Pizza Napolitana',
-  'Cerveja Artesanal',
-  'Day Spa e Massagens',
-  'Piscina em Pedra',
-  'Café da Manhã Caseiro',
-  'Eventos Exclusivos',
-];
-
-export const SUITE_NAMES: readonly string[] = [
-  'Lavanda',
-  'Camomila',
-  'Girassol externo',
-  'Suíte',
+export const BOTANICAL_SUITES: readonly BotanicalSuite[] = [
+  {
+    name: 'Lavanda',
+    swatch: '#7D6BA1',
+    whatsappUrl:
+      WHATSAPP_BASE +
+      encodeURIComponent(
+        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Lavanda na Villa Bem Querer.',
+      ),
+  },
+  {
+    name: 'Camomila',
+    swatch: '#C58824',
+    whatsappUrl:
+      WHATSAPP_BASE +
+      encodeURIComponent(
+        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Camomila na Villa Bem Querer.',
+      ),
+  },
+  {
+    name: 'Girassol externo',
+    swatch: '#D49B2A',
+    whatsappUrl:
+      WHATSAPP_BASE +
+      encodeURIComponent(
+        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Girassol externo na Villa Bem Querer.',
+      ),
+  },
+  {
+    name: 'Suíte',
+    swatch: '#294734',
+    whatsappUrl:
+      WHATSAPP_BASE +
+      encodeURIComponent(
+        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da Suíte na Villa Bem Querer.',
+      ),
+  },
 ];
 
 export const TABLE_MOMENTS: readonly EditorialItem[] = [
   {
-    title: 'Café da manhã caseiro',
-    description:
-      'Pães feitos na casa e bolo de fubá quentinho servidos no ritmo tranquilo da manhã na serra.',
+    title: 'Café da manhã',
+    description: 'Pães saídos do forno e bolo de fubá acompanhando o canto dos pássaros.',
   },
   {
-    title: 'Noite da pizza napolitana',
+    title: 'Noite da pizza',
     description:
-      'Massa de fermentação natural assada na hora para harmonizar com vinhos e boa prosa.',
+      'Massa napolitana de fermentação natural assada na hora para dividir com vinho.',
   },
   {
-    title: 'Cerveja e chopp artesanal',
-    description:
-      'Receitas autorais brassadas na Villa pelo anfitrião Renato, servidas bem geladas à mesa.',
+    title: 'Chopp da casa',
+    description: 'Receitas autorais brassadas na própria pousada e servidas bem geladas.',
   },
   {
-    title: 'Fogão a lenha, massas e hambúrguer',
+    title: 'Fogão a lenha',
     description:
-      'Almoços fartos e noites especiais preparados sob reserva para marcar a estadia.',
+      'Almoços fartos, massas frescas e noites de hambúrguer preparados sob combinação.',
   },
 ];
 
-export const NATURE_EXPERIENCES: readonly EditorialItem[] = [
+export const NATURE_PILLARS: readonly NaturePillar[] = [
   {
     title: 'Day Spa e massagens',
-    description:
-      'Tratamentos corporais pensados para aliviar o cansaço da rotina e devolver leveza ao corpo.',
+    description: 'Tratamentos corporais que soltam o cansaço da rotina e renovam a energia.',
+    variant: 'sage',
   },
   {
-    title: 'Trilhas, lago e pomar',
-    description:
-      'Caminhadas leves sob a mata da Cantareira, pesca tranquila no lago e sombra no jardim.',
+    title: 'Lago, trilhas e pomar',
+    description: 'Caminhadas leves entre árvores frutíferas, pesca tranquila e redes no jardim.',
+    variant: 'forest',
   },
   {
     title: 'Eventos exclusivos',
-    description:
-      'Encontros de família, comemorações intimistas e vivências personalizadas com atendimento dedicado.',
+    description: 'Comemorações intimistas e encontros de família com atenção dedicada.',
+    variant: 'sun',
+  },
+];
+
+export const PHOTOS = {
+  heroCover: {
+    src: 'assets/images/villa-bem-querer-jardim-palmeiras-serra-cantareira.webp',
+    alt: 'Vista externa da Villa Bem Querer com casa principal, varanda, palmeiras e muro ocre em Mairiporã',
+    width: 1600,
+    height: 1126,
+  },
+  heroPostcard: {
+    src: 'assets/images/villa-bem-querer-fachada-artesanal-mairipora.webp',
+    alt: 'Parede terracota artesanal com o nome Villa Bem Querer em letras de tecido floral ao lado de janela veneziana de madeira em Mairiporã',
+    width: 1600,
+    height: 1280,
+  },
+  poolChalet: {
+    src: 'assets/images/piscina-pedra-sao-tome-chale-terracota.webp',
+    alt: 'Piscina ao ar livre cercada por pedra São Tomé em frente ao chalé terracota e à mata da Villa Bem Querer',
+    width: 1200,
+    height: 900,
+  },
+  heliconia: {
+    src: 'assets/images/heliconia-tropical-jardim-villa-bem-querer.webp',
+    alt: 'Flor tropical helicônia vermelha e amarela nos jardins da Villa Bem Querer na Serra da Cantareira',
+    width: 1200,
+    height: 1600,
+  },
+  crochetTable: {
+    src: 'assets/images/gastronomia-caseira-croche-villa-bem-querer.webp',
+    alt: 'Bruschetta servida em prato estampado sobre toalha de crochê feita à mão na Villa Bem Querer',
+    width: 1204,
+    height: 1400,
+  },
+  verandaGarden: {
+    src: 'assets/images/varanda-jardim-caminho-pedras-mairipora.webp',
+    alt: 'Varanda rústica em pedra com jardim verde, bicicleta decorada e caminho de pedras no gramado da hospedaria',
+    width: 1280,
+    height: 1600,
+  },
+  forestLake: {
+    src: 'assets/images/lago-natural-mata-serra-da-cantareira.webp',
+    alt: 'Lago natural cercado por árvores altas da Serra da Cantareira com chalé ao fundo na Villa Bem Querer',
+    width: 1380,
+    height: 1270,
+  },
+  whiteFlowersWall: {
+    src: 'assets/images/flores-brancas-muro-ocre-jardim.webp',
+    alt: 'Flores brancas crescendo junto ao muro ocre no jardim da Villa Bem Querer',
+    width: 1280,
+    height: 1600,
+  },
+  orchardForest: {
+    src: 'assets/images/pomar-frutiferas-mata-atlantica-mairipora.webp',
+    alt: 'Pomar ensolarado cercado por árvores nativas da Mata Atlântica em Mairiporã',
+    width: 1280,
+    height: 1600,
+  },
+} as const satisfies Record<string, PhotoAsset>;
+
+export const ALBUM_SLIDES: readonly AlbumSlide[] = [
+  {
+    photo: PHOTOS.verandaGarden,
+    objectPosition: 'object-[50%_62%]',
+    tiltClass: 'album-card-tilt-1',
+    arched: false,
+  },
+  {
+    photo: PHOTOS.forestLake,
+    objectPosition: 'object-[50%_34%]',
+    tiltClass: 'album-card-tilt-2',
+    arched: true,
+  },
+  {
+    photo: PHOTOS.whiteFlowersWall,
+    objectPosition: 'object-[42%_24%] scale-[1.06]',
+    tiltClass: 'album-card-tilt-3',
+    arched: false,
+  },
+  {
+    photo: PHOTOS.orchardForest,
+    objectPosition: 'object-[50%_52%]',
+    tiltClass: 'album-card-tilt-4',
+    arched: false,
   },
 ];
 
@@ -134,60 +261,3 @@ export const GRID_REVIEWS: readonly GuestReview[] = [
     text: 'Sem palavras pra descrever a hospitalidade e paz desse lugar. Renato um anfitrião maravilhoso e faz da experiência algo inesquecível.',
   },
 ];
-
-export const PHOTOS = {
-  heroFacade: {
-    src: 'assets/images/villa-bem-querer-fachada-artesanal-mairipora.webp',
-    alt: 'Parede terracota artesanal com o nome Villa Bem Querer em letras de tecido floral ao lado de janela veneziana de madeira em Mairiporã',
-    width: 1600,
-    height: 1280,
-  },
-  poolChalet: {
-    src: 'assets/images/piscina-pedra-sao-tome-chale-terracota.webp',
-    alt: 'Piscina ao ar livre cercada por pedra São Tomé em frente ao chalé terracota e à mata nativa da Villa Bem Querer',
-    width: 1204,
-    height: 1280,
-  },
-  heliconia: {
-    src: 'assets/images/heliconia-tropical-jardim-villa-bem-querer.webp',
-    alt: 'Flor tropical helicônia vermelha e amarela nos jardins da Villa Bem Querer na Serra da Cantareira',
-    width: 1200,
-    height: 1600,
-  },
-  crochetTable: {
-    src: 'assets/images/gastronomia-caseira-croche-villa-bem-querer.webp',
-    alt: 'Bruschetta artesanal servida em prato estampado sobre toalha de crochê feita à mão na Villa Bem Querer',
-    width: 1204,
-    height: 1400,
-  },
-  verandaGarden: {
-    src: 'assets/images/varanda-jardim-caminho-pedras-mairipora.webp',
-    alt: 'Varanda rústica em pedra com jardim verde, bicicleta decorada e caminho de pedras no gramado da hospedaria',
-    width: 1280,
-    height: 1600,
-  },
-  forestLake: {
-    src: 'assets/images/lago-natural-mata-serra-da-cantareira.webp',
-    alt: 'Lago natural cercado por árvores altas da Serra da Cantareira com chalé ao fundo na Villa Bem Querer',
-    width: 1380,
-    height: 1270,
-  },
-  whiteFlowersWall: {
-    src: 'assets/images/flores-brancas-muro-ocre-jardim.webp',
-    alt: 'Flores brancas crescendo junto ao muro ocre artesanal no jardim da Villa Bem Querer',
-    width: 1280,
-    height: 1600,
-  },
-  orchardForest: {
-    src: 'assets/images/pomar-frutiferas-mata-atlantica-mairipora.webp',
-    alt: 'Pomar ensolarado cercado por árvores nativas da Mata Atlântica em Mairiporã',
-    width: 1280,
-    height: 1600,
-  },
-  serraPanorama: {
-    src: 'assets/images/villa-bem-querer-jardim-palmeiras-serra-cantareira.webp',
-    alt: 'Vista externa da Villa Bem Querer com casa principal, varanda, palmeiras e muro ocre em Mairiporã',
-    width: 1600,
-    height: 1066,
-  },
-} as const satisfies Record<string, PhotoAsset>;

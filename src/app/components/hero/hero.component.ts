@@ -10,5 +10,6 @@ import { ScrollSectionDirective } from '../../directives/scroll-driven.directive
 })
 export class HeroComponent {
   readonly info = VILLA_INFO;
-  readonly photo = PHOTOS.heroFacade;
+  readonly coverPhoto = PHOTOS.heroCover;
+  readonly postcardPhoto = PHOTOS.heroPostcard;
 }

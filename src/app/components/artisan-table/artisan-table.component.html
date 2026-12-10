@@ -1,18 +1,20 @@
-<section id="mesa" appScrollSection class="forest-surface relative overflow-x-clip py-16 text-[#F5EFE4] sm:py-24 lg:py-28">
-  <div class="paper-grain-dark" aria-hidden="true"></div>
-  <div class="forest-halo-drift pointer-events-none absolute -inset-12 z-0" aria-hidden="true"></div>
+<section id="mesa" appScrollSection class="forest-immersion relative overflow-x-clip text-[#F6F3EC]">
+  <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#E6EDE3]" aria-hidden="true">
+    <svg viewBox="0 0 1440 38" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
+      <path d="M0,18 C280,36 580,2 900,20 C1160,34 1320,12 1440,22 L1440,38 L0,38 Z" fill="#162A1D" />
+    </svg>
+  </div>
 
-  <div class="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-      <div class="min-w-0 lg:col-span-5">
-        <div class="relative mx-auto max-w-[480px] pb-3 pl-3 pr-3 pt-3 lg:mx-0">
-          <div
-            class="photo-parallax-reverse pointer-events-none absolute bottom-5 left-0 right-5 top-0 rounded-b-[18px] rounded-t-[105px] border border-dashed border-[rgba(221,163,52,0.44)] sm:rounded-t-[135px]"
-            aria-hidden="true"
-          ></div>
-          <div
-            class="photo-parallax-gentle relative overflow-hidden rounded-b-[16px] rounded-t-[98px] border border-[rgba(221,163,52,0.28)] bg-[#17261C] shadow-[0_24px_50px_-28px_rgba(12,20,15,0.65)] sm:rounded-t-[128px]"
-          >
+  <div class="paper-grain-dark" aria-hidden="true"></div>
+  <div class="oven-glow-drift pointer-events-none absolute -inset-12 z-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-4 py-11 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div class="flex min-w-0 justify-center lg:col-span-5 lg:justify-start">
+        <div
+          class="table-frame-tilt w-full max-w-[380px] rounded-[18px] border border-dashed border-[#F0C165]/45 bg-[#1D3525] p-2.5 shadow-[0_24px_52px_-26px_rgba(6,14,9,0.75)] sm:p-3"
+        >
+          <div class="overflow-hidden rounded-[12px] bg-[#162A1D]">
             <img
               [src]="tablePhoto.src"
               [alt]="tablePhoto.alt"
@@ -20,27 +22,28 @@
               [height]="tablePhoto.height"
               loading="lazy"
               decoding="async"
-              class="analog-photo block aspect-[5/6] w-full scale-[1.03] object-cover object-[46%_44%]"
+              class="analog-photo block aspect-square w-full scale-[1.05] object-cover object-[46%_42%]"
             />
           </div>
         </div>
       </div>
 
       <div class="min-w-0 lg:col-span-7">
-        <h2 class="section-heading max-w-[18ch] text-[#F5EFE4]">
-          Cozinha de <em class="italic text-[#DDA334]">afeto</em> e cerveja produzida na própria casa.
+        <p class="font-hand text-[#F0C165]">Cozinha e torneira próprias</p>
+        <h2 class="section-heading mt-1.5 max-w-[20ch] text-[#F6F3EC]">
+          Pão quente ao amanhecer, pizza e chopp sob as estrelas.
         </h2>
-        <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-[#DED3C0] sm:text-lg">
-          Da primeira xícara de café ao brinde da noite, tudo nasce na cozinha e nas panelas do Renato.
+        <p class="mt-3.5 max-w-[52ch] text-sm leading-relaxed text-[#D7E2D6] sm:text-base">
+          Sabores preparados ali mesmo, do primeiro café ao último brinde da noite.
         </p>
 
-        <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+        <div class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
           @for (moment of moments; track moment.title) {
-            <div class="artisan-stitch-dark min-w-0 pt-6">
-              <h3 class="font-editorial text-[1.55rem] font-medium leading-snug text-[#F5EFE4]">
+            <div class="min-w-0 rounded-[14px] border border-[#F0C165]/22 bg-[#213B2B]/75 p-4 backdrop-blur-xs">
+              <h3 class="font-editorial text-[1.4rem] font-medium leading-snug text-[#F6F3EC]">
                 {{ moment.title }}
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#DED3C0] sm:text-[0.95rem]">
+              <p class="mt-1.5 text-sm leading-relaxed text-[#D7E2D6]">
                 {{ moment.description }}
               </p>
             </div>

@@ -1,93 +1,129 @@
-<section id="vivencias" appScrollSection class="linen-weave relative overflow-x-clip py-16 sm:py-24 lg:py-28">
-  <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
-    <div class="scroll-hairline" aria-hidden="true"></div>
+<section id="vivencias" appScrollSection class="watercolor-wash relative overflow-x-clip">
+  <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#162A1D]" aria-hidden="true">
+    <svg viewBox="0 0 1440 38" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
+      <path d="M0,22 C260,4 580,38 920,16 C1180,2 1340,26 1440,18 L1440,38 L0,38 Z" fill="#F6F3EC" />
+    </svg>
+  </div>
 
-    <div class="mt-10 max-w-[780px] sm:mt-14">
-      <h2 class="section-heading text-[#261F1B]">
-        Silêncio de mata nativa,
-        <em class="italic text-[#A83B2B]">água calma</em>
-        e cuidado com o corpo.
-      </h2>
-    </div>
+  <div class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="min-w-0 max-w-[680px]">
+          <p class="font-hand text-[#294734]">Para viver sem relógio</p>
+          <h2 class="section-heading mt-1 text-[#1A241E]">
+            Água calma, sombra no pomar e cuidado com o corpo.
+          </h2>
+        </div>
 
-    <div class="mt-12 grid grid-cols-1 items-end gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-7">
-      <div class="photo-parallax-gentle min-w-0 lg:col-span-4">
-        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
-          <img
-            [src]="verandaPhoto.src"
-            [alt]="verandaPhoto.alt"
-            [width]="verandaPhoto.width"
-            [height]="verandaPhoto.height"
-            loading="lazy"
-            decoding="async"
-            class="analog-photo block aspect-[4/5] w-full object-cover object-[50%_62%]"
-          />
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            (click)="scrollAlbum(-1)"
+            aria-label="Voltar fotos do jardim"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#294734]/30 bg-[#E6EDE3] text-[#162A1D] transition-colors hover:bg-[#162A1D] hover:text-[#F6F3EC]"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M10.5 3.5L6 8L10.5 12.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button
+            type="button"
+            (click)="scrollAlbum(1)"
+            aria-label="Avançar fotos do jardim"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#294734]/30 bg-[#E6EDE3] text-[#162A1D] transition-colors hover:bg-[#162A1D] hover:text-[#F6F3EC]"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M5.5 3.5L10 8L5.5 12.5"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="photo-parallax-reverse min-w-0 lg:col-span-4 lg:-translate-y-4">
-        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
-          <img
-            [src]="lakePhoto.src"
-            [alt]="lakePhoto.alt"
-            [width]="lakePhoto.width"
-            [height]="lakePhoto.height"
-            loading="lazy"
-            decoding="async"
-            class="analog-photo block aspect-[4/5] w-full object-cover object-[45%_36%]"
-          />
-        </div>
-      </div>
-
-      <div class="photo-parallax-gentle min-w-0 sm:col-span-2 lg:col-span-4">
-        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
-          <img
-            [src]="flowersPhoto.src"
-            [alt]="flowersPhoto.alt"
-            [width]="flowersPhoto.width"
-            [height]="flowersPhoto.height"
-            loading="lazy"
-            decoding="async"
-            class="analog-photo block aspect-[4/5] w-full object-cover object-[45%_30%]"
-          />
-        </div>
-      </div>
-    </div>
-
-    <div class="mt-12 grid grid-cols-1 items-center gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-14">
-      <div class="min-w-0 lg:col-span-5">
-        <div class="relative mx-auto max-w-[460px] pb-2 pl-2 pr-3 pt-3 lg:mx-0">
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        @for (pillar of pillars; track pillar.title) {
           <div
-            class="pointer-events-none absolute bottom-4 left-5 right-0 top-0 rounded-b-[18px] rounded-t-[115px] border border-dashed border-[#C7B69B] sm:rounded-t-[145px]"
-            aria-hidden="true"
-          ></div>
-          <div class="relative overflow-hidden rounded-b-[18px] rounded-t-[110px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_22px_44px_-28px_rgba(38,31,27,0.28)] sm:rounded-t-[140px]">
-            <img
-              [src]="orchardPhoto.src"
-              [alt]="orchardPhoto.alt"
-              [width]="orchardPhoto.width"
-              [height]="orchardPhoto.height"
-              loading="lazy"
-              decoding="async"
-              class="analog-photo photo-scale-breathe block aspect-[4/5] w-full object-cover object-[50%_52%]"
-            />
+            class="min-w-0 rounded-[15px] border p-4 sm:p-5"
+            [class.bg-[#E6EDE3]]="pillar.variant === 'sage'"
+            [class.border-[#C6D2C3]]="pillar.variant === 'sage'"
+            [class.border-t-2]="pillar.variant === 'sage' || pillar.variant === 'sun'"
+            [class.border-t-[#294734]]="pillar.variant === 'sage'"
+            [class.bg-[#162A1D]]="pillar.variant === 'forest'"
+            [class.border-[#294734]]="pillar.variant === 'forest'"
+            [class.bg-[#EFE6D5]]="pillar.variant === 'sun'"
+            [class.border-[#DFD2B8]]="pillar.variant === 'sun'"
+            [class.border-t-[#B34232]]="pillar.variant === 'sun'"
+          >
+            <h3
+              class="font-editorial text-[1.45rem] font-medium leading-tight"
+              [class.text-[#F6F3EC]]="pillar.variant === 'forest'"
+              [class.text-[#1A241E]]="pillar.variant !== 'forest'"
+            >
+              {{ pillar.title }}
+            </h3>
+            <p
+              class="mt-1.5 text-sm leading-relaxed"
+              [class.text-[#D7E2D6]]="pillar.variant === 'forest'"
+              [class.text-[#46534A]]="pillar.variant !== 'forest'"
+            >
+              {{ pillar.description }}
+            </p>
           </div>
-        </div>
+        }
       </div>
+    </div>
 
-      <div class="min-w-0 lg:col-span-7">
-        <div class="divide-y divide-dashed divide-[#C7B69B] border-y border-dashed border-[#C7B69B]">
-          @for (experience of experiences; track experience.title) {
-            <div class="py-7 sm:py-8">
-              <h3 class="font-editorial text-[1.75rem] font-medium leading-tight text-[#261F1B] sm:text-[2.1rem]">
-                {{ experience.title }}
-              </h3>
-              <p class="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-[#574C44] sm:text-base">
-                {{ experience.description }}
-              </p>
+    <div
+      #albumScroller
+      class="rail-scroll mt-7 w-full overflow-x-auto pb-3 pt-2"
+      aria-label="Álbum fotográfico dos jardins e natureza da Villa Bem Querer"
+    >
+      <div class="album-scroll-glide flex w-max items-center gap-5 px-4 sm:gap-6 sm:px-8 lg:px-14">
+        @for (slide of slides; track slide.photo.src; let i = $index) {
+          <div
+            class="w-[248px] shrink-0 border border-[#D2DACE] bg-[#F6F3EC] p-2.5 shadow-[0_18px_36px_-24px_rgba(22,42,29,0.34)] sm:w-[305px] lg:w-[340px]"
+            [class.album-card-tilt-1]="i === 0"
+            [class.album-card-tilt-2]="i === 1"
+            [class.album-card-tilt-3]="i === 2"
+            [class.album-card-tilt-4]="i === 3"
+            [class.rounded-t-[130px]]="slide.arched"
+            [class.rounded-b-[16px]]="slide.arched"
+            [class.rounded-[15px]]="!slide.arched"
+          >
+            <div
+              class="overflow-hidden bg-[#E6EDE3]"
+              [class.rounded-t-[122px]]="slide.arched"
+              [class.rounded-b-[10px]]="slide.arched"
+              [class.rounded-[10px]]="!slide.arched"
+            >
+              <img
+                [src]="slide.photo.src"
+                [alt]="slide.photo.alt"
+                [width]="slide.photo.width"
+                [height]="slide.photo.height"
+                loading="lazy"
+                decoding="async"
+                class="analog-photo block aspect-[5/4] w-full object-cover"
+                [class.object-[50%_62%]]="i === 0"
+                [class.object-[50%_34%]]="i === 1"
+                [class.object-[42%_24%]]="i === 2"
+                [class.scale-[1.06]]="i === 2"
+                [class.object-[50%_52%]]="i === 3"
+              />
             </div>
-          }
-        </div>
+          </div>
+        }
       </div>
     </div>
   </div>
