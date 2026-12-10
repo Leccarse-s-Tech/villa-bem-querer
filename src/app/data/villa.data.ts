@@ -22,7 +22,7 @@ export const VILLA_INFO = {
   name: 'Villa Bem Querer',
   hosts: 'Renato e Carol',
   address: 'R. Torajiro Torigoe, 73 - Mairiporã, SP, 07636-550',
-  distanceNote: 'A menos de uma hora de São Paulo e cerca de 36 km de Guarulhos.',
+  distanceNote: '',
   phoneDisplay: '(11) 97543-6980',
   phoneHref: 'tel:+5511975436980',
   whatsappUrl:
@@ -117,12 +117,6 @@ export const PHOTOS = {
     width: 1280,
     height: 1600,
   },
-  butterflyVeranda: {
-    src: 'assets/images/borboleta-varanda-natureza-villa-bem-querer.webp',
-    alt: 'Borboleta nativa da Serra da Cantareira pousada sobre a mesa de madeira da varanda na Villa Bem Querer',
-    width: 1280,
-    height: 720,
-  },
 } as const satisfies Record<string, PhotoAsset>;
 
 export const TABLE_SHOWCASE: readonly ShowcaseSlide[] = [
@@ -164,12 +158,6 @@ export const NATURE_SHOWCASE: readonly ShowcaseSlide[] = [
     description:
       'Gramado aberto entre árvores frutíferas onde também recebemos pequenos encontros de família e comemorações íntimas.',
     photo: PHOTOS.orchardForest,
-  },
-  {
-    title: 'Natureza viva pousando à mesa',
-    description:
-      'Pássaros, borboletas e flores tropicais visitam a varanda todos os dias e mudam o ritmo de quem chega da cidade.',
-    photo: PHOTOS.butterflyVeranda,
   },
 ];
 

@@ -18,9 +18,11 @@
             <p class="text-sm font-semibold leading-relaxed text-[#1A241E] sm:text-base">
               {{ info.address }}
             </p>
-            <p class="mt-1 text-sm leading-relaxed text-[#46534A]">
-              {{ info.distanceNote }}
-            </p>
+            @if (info.distanceNote) {
+              <p class="mt-1 text-sm leading-relaxed text-[#46534A]">
+                {{ info.distanceNote }}
+              </p>
+            }
           </address>
 
           <div class="mt-5 space-y-1.5 border-t border-dashed border-[#B8C7B4] pt-4 text-sm leading-relaxed text-[#46534A]">

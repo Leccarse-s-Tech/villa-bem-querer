@@ -1,7 +1,7 @@
 <section
   id="vivencias"
   #runway
-  class="watercolor-wash showcase-runway-4 relative text-[#1A241E]"
+  class="watercolor-wash showcase-runway-3 relative text-[#1A241E]"
   [class.showcase-interactive]="isInteractive()"
 >
   <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#162A1D]" aria-hidden="true">
@@ -19,7 +19,7 @@
             O que viver durante os seus dias na Villa.
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[#46534A] sm:text-base">
-            Mata preservada, varanda tranquila, pomar aberto e natureza viva ao redor da casa.
+            Mata preservada, varanda tranquila e pomar aberto ao redor da casa.
           </p>
 
           <div class="showcase-accordion-desktop mt-6 flex-col gap-2.5">
@@ -44,16 +44,19 @@
                     {{ slide.title }}
                   </h3>
                   <span
-                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs transition-transform duration-300"
+                    class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs transition-colors duration-300"
                     [class.border-[#B34232]]="activeIndex() === i"
                     [class.text-[#B34232]]="activeIndex() === i"
-                    [class.rotate-45]="activeIndex() === i"
                     [class.border-[#294734]/30]="activeIndex() !== i"
                     [class.text-[#46534A]]="activeIndex() !== i"
                     aria-hidden="true"
                   >
                     <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                      <path d="M5 1V9M1 5H9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      @if (activeIndex() === i) {
+                        <path d="M1.5 5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      } @else {
+                        <path d="M5 1.5V8.5M1.5 5H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                      }
                     </svg>
                   </span>
                 </div>
@@ -112,7 +115,6 @@
                   [class.object-[50%_40%]]="i === 0"
                   [class.object-[50%_58%]]="i === 1"
                   [class.object-[50%_50%]]="i === 2"
-                  [class.object-center]="i === 3"
                 />
                 <div class="showcase-card-copy p-4 sm:p-5">
                   <p class="font-editorial text-[1.3rem] font-medium leading-snug text-[#1A241E]">
