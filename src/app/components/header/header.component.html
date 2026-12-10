@@ -1,0 +1,33 @@
+<header class="sticky top-0 z-40 overflow-x-clip border-b border-[#C7B69B] bg-[#F5EFE4]/90 backdrop-blur-md">
+  <div class="scroll-progress-bar" aria-hidden="true"></div>
+  <div class="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:h-[76px] sm:px-8 lg:px-14">
+    <a
+      href="#topo"
+      class="font-editorial shrink-0 whitespace-nowrap text-[1.22rem] font-semibold tracking-[-0.015em] text-[#261F1B] transition-colors hover:text-[#A83B2B] sm:text-[1.6rem]"
+    >
+      {{ info.name }}
+    </a>
+    <nav aria-label="Navegação principal" class="flex shrink-0 items-center gap-4 sm:gap-7">
+      <a
+        href="#a-vila"
+        class="hidden whitespace-nowrap text-sm font-medium text-[#261F1B] transition-colors hover:text-[#A83B2B] min-[420px]:inline-flex"
+      >
+        A Vila
+      </a>
+      <a
+        href="#visite"
+        class="hidden whitespace-nowrap text-sm font-medium text-[#261F1B] transition-colors hover:text-[#A83B2B] min-[420px]:inline-flex"
+      >
+        Visite
+      </a>
+      <a
+        [href]="info.whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-terracotta inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium tracking-[0.01em] sm:px-5 sm:py-2.5 sm:text-sm"
+      >
+        Reservar
+      </a>
+    </nav>
+  </div>
+</header>

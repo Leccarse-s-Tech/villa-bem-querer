@@ -1,0 +1,94 @@
+<section id="vivencias" appScrollSection class="linen-weave relative overflow-x-clip py-16 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="scroll-hairline" aria-hidden="true"></div>
+
+    <div class="mt-10 max-w-[780px] sm:mt-14">
+      <h2 class="section-heading text-[#261F1B]">
+        Silêncio de mata nativa,
+        <em class="italic text-[#A83B2B]">água calma</em>
+        e cuidado com o corpo.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 items-end gap-6 sm:mt-16 sm:grid-cols-2 lg:grid-cols-12 lg:gap-7">
+      <div class="photo-parallax-gentle min-w-0 lg:col-span-4">
+        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
+          <img
+            [src]="verandaPhoto.src"
+            [alt]="verandaPhoto.alt"
+            [width]="verandaPhoto.width"
+            [height]="verandaPhoto.height"
+            loading="lazy"
+            decoding="async"
+            class="analog-photo block aspect-[4/5] w-full object-cover object-[50%_62%]"
+          />
+        </div>
+      </div>
+
+      <div class="photo-parallax-reverse min-w-0 lg:col-span-4 lg:-translate-y-4">
+        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
+          <img
+            [src]="lakePhoto.src"
+            [alt]="lakePhoto.alt"
+            [width]="lakePhoto.width"
+            [height]="lakePhoto.height"
+            loading="lazy"
+            decoding="async"
+            class="analog-photo block aspect-[4/5] w-full object-cover object-[45%_36%]"
+          />
+        </div>
+      </div>
+
+      <div class="photo-parallax-gentle min-w-0 sm:col-span-2 lg:col-span-4">
+        <div class="overflow-hidden rounded-[18px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_20px_42px_-28px_rgba(38,31,27,0.28)]">
+          <img
+            [src]="flowersPhoto.src"
+            [alt]="flowersPhoto.alt"
+            [width]="flowersPhoto.width"
+            [height]="flowersPhoto.height"
+            loading="lazy"
+            decoding="async"
+            class="analog-photo block aspect-[4/5] w-full object-cover object-[45%_30%]"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 items-center gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-14">
+      <div class="min-w-0 lg:col-span-5">
+        <div class="relative mx-auto max-w-[460px] pb-2 pl-2 pr-3 pt-3 lg:mx-0">
+          <div
+            class="pointer-events-none absolute bottom-4 left-5 right-0 top-0 rounded-b-[18px] rounded-t-[115px] border border-dashed border-[#C7B69B] sm:rounded-t-[145px]"
+            aria-hidden="true"
+          ></div>
+          <div class="relative overflow-hidden rounded-b-[18px] rounded-t-[110px] border border-[#D3C3AA] bg-[#EBE1D0] shadow-[0_22px_44px_-28px_rgba(38,31,27,0.28)] sm:rounded-t-[140px]">
+            <img
+              [src]="orchardPhoto.src"
+              [alt]="orchardPhoto.alt"
+              [width]="orchardPhoto.width"
+              [height]="orchardPhoto.height"
+              loading="lazy"
+              decoding="async"
+              class="analog-photo photo-scale-breathe block aspect-[4/5] w-full object-cover object-[50%_52%]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="min-w-0 lg:col-span-7">
+        <div class="divide-y divide-dashed divide-[#C7B69B] border-y border-dashed border-[#C7B69B]">
+          @for (experience of experiences; track experience.title) {
+            <div class="py-7 sm:py-8">
+              <h3 class="font-editorial text-[1.75rem] font-medium leading-tight text-[#261F1B] sm:text-[2.1rem]">
+                {{ experience.title }}
+              </h3>
+              <p class="mt-2.5 max-w-[56ch] text-sm leading-relaxed text-[#574C44] sm:text-base">
+                {{ experience.description }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

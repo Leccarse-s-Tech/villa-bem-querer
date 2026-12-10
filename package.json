@@ -1,0 +1,39 @@
+{
+  "name": "villa-bem-querer",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "build:gh-pages": "ng build --configuration production --base-href /villa-bem-querer/ && node -e \"const fs=require('fs');const d='dist/villa-bem-querer/browser';fs.copyFileSync(d+'/index.html',d+'/404.html');fs.writeFileSync(d+'/.nojekyll','');\"",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/platform-server": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@angular/ssr": "^21.2.31",
+    "express": "^5.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.31",
+    "@angular/cli": "^21.2.31",
+    "@angular/compiler-cli": "^21.2.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/express": "^5.0.1",
+    "@types/node": "^20.17.19",
+    "postcss": "^8.5.34",
+    "prettier": "^3.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.2"
+  }
+}

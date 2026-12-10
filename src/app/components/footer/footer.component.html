@@ -1,0 +1,66 @@
+<footer class="forest-surface relative overflow-x-clip border-t border-dashed border-[rgba(221,163,52,0.36)] py-12 text-[#F5EFE4] sm:py-16">
+  <div class="paper-grain-dark" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+      <div class="min-w-0 max-w-[480px]">
+        <a
+          href="#topo"
+          class="font-editorial text-3xl font-medium tracking-[-0.015em] text-[#F5EFE4] transition-colors hover:text-[#DDA334]"
+        >
+          {{ info.name }}
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-[#DED3C0]">
+          {{ info.subtitle }}
+        </p>
+        <address class="mt-4 not-italic text-sm leading-relaxed text-[#DED3C0]">
+          <p>{{ info.address }}</p>
+          <p class="mt-1">{{ info.phoneDisplay }}</p>
+        </address>
+      </div>
+
+      <nav aria-label="Links oficiais da Villa Bem Querer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <a
+          [href]="info.whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#F5EFE4] underline decoration-[rgba(221,163,52,0.4)] underline-offset-4 transition-colors hover:text-[#DDA334]"
+        >
+          WhatsApp
+        </a>
+        <a
+          [href]="info.instagramUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#F5EFE4] underline decoration-[rgba(221,163,52,0.4)] underline-offset-4 transition-colors hover:text-[#DDA334]"
+        >
+          Instagram
+        </a>
+        <a
+          [href]="info.facebookUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#F5EFE4] underline decoration-[rgba(221,163,52,0.4)] underline-offset-4 transition-colors hover:text-[#DDA334]"
+        >
+          Facebook
+        </a>
+        <a
+          [href]="info.linktreeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#F5EFE4] underline decoration-[rgba(221,163,52,0.4)] underline-offset-4 transition-colors hover:text-[#DDA334]"
+        >
+          Linktree
+        </a>
+        <a
+          [href]="info.mapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#F5EFE4] underline decoration-[rgba(221,163,52,0.4)] underline-offset-4 transition-colors hover:text-[#DDA334]"
+        >
+          Como chegar
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leccarse-s-tech.github.io/villa-bem-querer/sitemap.xml

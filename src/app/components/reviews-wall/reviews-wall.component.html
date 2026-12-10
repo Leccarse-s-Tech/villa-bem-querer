@@ -1,0 +1,72 @@
+<section id="avaliacoes" appScrollSection class="stone-weave relative overflow-x-clip py-16 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <h2 class="section-heading max-w-[18ch] text-[#261F1B]">
+        Quem passa pela Villa leva o
+        <em class="italic text-[#A83B2B]">carinho</em>
+        na memória.
+      </h2>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="font-editorial text-5xl font-medium leading-none text-[#261F1B] sm:text-6xl">
+          {{ info.rating }}
+        </span>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-1" role="img" aria-label="Nota 4,9 de 5 estrelas no Google">
+            @for (star of stars; track star) {
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="#8C5E0B" aria-hidden="true">
+                <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
+              </svg>
+            }
+          </div>
+          <a
+            [href]="info.mapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm font-medium text-[#8C5E0B] underline decoration-[#8C5E0B]/50 underline-offset-4 transition-colors hover:text-[#A83B2B]"
+          >
+            Ver {{ info.reviewCount }} avaliações no Google
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <article class="artisan-card mt-12 rounded-[20px] p-6 sm:p-10">
+      <div class="flex items-center gap-1" aria-hidden="true">
+        @for (star of stars; track star) {
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="#8C5E0B">
+            <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
+          </svg>
+        }
+      </div>
+      <blockquote class="font-editorial mt-5 text-[1.4rem] leading-[1.45] text-[#261F1B] sm:text-[1.75rem]">
+        "{{ featured.text }}"
+      </blockquote>
+      <p class="artisan-stitch mt-6 pt-4 text-sm font-semibold tracking-[0.02em] text-[#574C44]">
+        {{ featured.author }}
+      </p>
+    </article>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      @for (review of reviews; track review.author) {
+        <article class="artisan-card flex min-w-0 flex-col justify-between rounded-[18px] p-6 sm:p-7">
+          <div>
+            <div class="flex items-center gap-1" aria-hidden="true">
+              @for (star of stars; track star) {
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="#8C5E0B">
+                  <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
+                </svg>
+              }
+            </div>
+            <blockquote class="mt-4 text-sm leading-relaxed text-[#261F1B] sm:text-[0.95rem]">
+              "{{ review.text }}"
+            </blockquote>
+          </div>
+          <p class="artisan-stitch mt-6 pt-4 text-sm font-semibold text-[#574C44]">
+            {{ review.author }}
+          </p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

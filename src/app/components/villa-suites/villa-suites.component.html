@@ -1,0 +1,67 @@
+<section id="a-vila" appScrollSection class="stone-weave relative overflow-x-clip py-16 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="scroll-hairline" aria-hidden="true"></div>
+
+    <div class="mt-10 max-w-[820px] sm:mt-14">
+      <h2 class="section-heading text-[#261F1B]">
+        A sensação de chegar à casa de
+        <em class="italic text-[#A83B2B]">grandes amigos</em>, cercado de verde.
+      </h2>
+      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-[#574C44] sm:text-lg">
+        Aqui quem recebe, cozinha e prepara a casa são os próprios anfitriões, Renato e Carol. Um lugar feito com calma e afeto para descansar de verdade em casal, com a família ou entre amigos.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 items-start gap-10 sm:mt-16 lg:grid-cols-12 lg:gap-12">
+      <div class="min-w-0 lg:col-span-7">
+        <div
+          class="overflow-hidden rounded-[20px] border border-[#D3C3AA] bg-[#DFD1BB] shadow-[0_24px_48px_-32px_rgba(38,31,27,0.32)]"
+        >
+          <img
+            [src]="poolPhoto.src"
+            [alt]="poolPhoto.alt"
+            [width]="poolPhoto.width"
+            [height]="poolPhoto.height"
+            loading="lazy"
+            decoding="async"
+            class="analog-photo photo-scale-breathe block aspect-[15/16] w-full object-cover object-[50%_38%] sm:aspect-square"
+          />
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-col gap-8 sm:gap-10 lg:col-span-5">
+        <div class="artisan-card rounded-[18px] p-6 sm:p-8">
+          <h3 class="font-editorial text-[1.7rem] font-medium leading-tight text-[#261F1B] sm:text-[2rem]">
+            Suítes batizadas com o perfume do jardim
+          </h3>
+          <p class="mt-4 text-sm leading-relaxed text-[#574C44] sm:text-base">
+            Quartos limpos, silenciosos e voltados para a mata nativa, com piscina ao ar livre em pedra São Tomé, estacionamento privativo, Wi-Fi gratuito e café da manhã caseiro incluído nas estadias.
+          </p>
+          <div class="artisan-stitch mt-6 grid grid-cols-1 gap-x-6 gap-y-3 pt-5 min-[360px]:grid-cols-2">
+            @for (suite of suites; track suite) {
+              <div class="border-b border-dashed border-[#C7B69B] pb-2.5">
+                <span class="font-editorial text-xl font-medium text-[#261F1B]">{{ suite }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="photo-parallax-reverse mx-auto w-full max-w-[340px] lg:mx-0 lg:max-w-[380px]">
+          <div class="artisan-card rounded-[18px] p-3 sm:p-4">
+            <div class="overflow-hidden rounded-[12px] border border-dashed border-[#C7B69B] p-1.5">
+              <img
+                [src]="botanicalPhoto.src"
+                [alt]="botanicalPhoto.alt"
+                [width]="botanicalPhoto.width"
+                [height]="botanicalPhoto.height"
+                loading="lazy"
+                decoding="async"
+                class="analog-photo block aspect-[3/4] w-full rounded-[8px] object-cover object-center"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

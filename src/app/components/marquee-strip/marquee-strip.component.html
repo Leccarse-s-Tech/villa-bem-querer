@@ -1,0 +1,39 @@
+<div
+  class="marquee-shell relative overflow-hidden border-y border-dashed border-[rgba(221,163,52,0.36)] bg-[#1E3124] py-4 sm:py-5"
+  aria-label="Vivências e serviços da Villa Bem Querer"
+>
+  <div class="marquee-track items-center">
+    <div class="flex shrink-0 items-center">
+      @for (theme of themes; track theme) {
+        <span class="font-editorial whitespace-nowrap px-4 text-lg font-medium tracking-[0.02em] text-[#F5EFE4] sm:px-6 sm:text-[1.3rem]">
+          {{ theme }}
+        </span>
+        <svg
+          width="6"
+          height="6"
+          viewBox="0 0 8 8"
+          aria-hidden="true"
+          class="shrink-0"
+        >
+          <path d="M4 0.5L7.5 4L4 7.5L0.5 4Z" fill="#DDA334" />
+        </svg>
+      }
+    </div>
+    <div class="marquee-duplicate flex shrink-0 items-center" aria-hidden="true">
+      @for (theme of themes; track theme) {
+        <span class="font-editorial whitespace-nowrap px-4 text-lg font-medium tracking-[0.02em] text-[#F5EFE4] sm:px-6 sm:text-[1.3rem]">
+          {{ theme }}
+        </span>
+        <svg
+          width="6"
+          height="6"
+          viewBox="0 0 8 8"
+          aria-hidden="true"
+          class="shrink-0"
+        >
+          <path d="M4 0.5L7.5 4L4 7.5L0.5 4Z" fill="#DDA334" />
+        </svg>
+      }
+    </div>
+  </div>
+</div>

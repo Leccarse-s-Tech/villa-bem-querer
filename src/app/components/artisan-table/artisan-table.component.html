@@ -1,0 +1,52 @@
+<section id="mesa" appScrollSection class="forest-surface relative overflow-x-clip py-16 text-[#F5EFE4] sm:py-24 lg:py-28">
+  <div class="paper-grain-dark" aria-hidden="true"></div>
+  <div class="forest-halo-drift pointer-events-none absolute -inset-12 z-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="min-w-0 lg:col-span-5">
+        <div class="relative mx-auto max-w-[480px] pb-3 pl-3 pr-3 pt-3 lg:mx-0">
+          <div
+            class="photo-parallax-reverse pointer-events-none absolute bottom-5 left-0 right-5 top-0 rounded-b-[18px] rounded-t-[105px] border border-dashed border-[rgba(221,163,52,0.44)] sm:rounded-t-[135px]"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="photo-parallax-gentle relative overflow-hidden rounded-b-[16px] rounded-t-[98px] border border-[rgba(221,163,52,0.28)] bg-[#17261C] shadow-[0_24px_50px_-28px_rgba(12,20,15,0.65)] sm:rounded-t-[128px]"
+          >
+            <img
+              [src]="tablePhoto.src"
+              [alt]="tablePhoto.alt"
+              [width]="tablePhoto.width"
+              [height]="tablePhoto.height"
+              loading="lazy"
+              decoding="async"
+              class="analog-photo block aspect-[5/6] w-full scale-[1.03] object-cover object-[46%_44%]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="min-w-0 lg:col-span-7">
+        <h2 class="section-heading max-w-[18ch] text-[#F5EFE4]">
+          Cozinha de <em class="italic text-[#DDA334]">afeto</em> e cerveja produzida na própria casa.
+        </h2>
+        <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-[#DED3C0] sm:text-lg">
+          Da primeira xícara de café ao brinde da noite, tudo nasce na cozinha e nas panelas do Renato.
+        </p>
+
+        <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+          @for (moment of moments; track moment.title) {
+            <div class="artisan-stitch-dark min-w-0 pt-6">
+              <h3 class="font-editorial text-[1.55rem] font-medium leading-snug text-[#F5EFE4]">
+                {{ moment.title }}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#DED3C0] sm:text-[0.95rem]">
+                {{ moment.description }}
+              </p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,112 @@
+<section id="visite" appScrollSection class="linen-weave relative overflow-x-clip py-16 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
+    <div class="scroll-hairline" aria-hidden="true"></div>
+
+    <div class="mt-10 grid grid-cols-1 items-stretch gap-8 sm:mt-14 lg:grid-cols-12 lg:gap-10">
+      <div class="artisan-card-stone flex min-w-0 flex-col justify-between rounded-[20px] p-6 sm:p-9 lg:col-span-5">
+        <div>
+          <h2 class="section-heading text-[#261F1B]">
+            A Serra da Cantareira espera por você.
+          </h2>
+
+          <address class="mt-6 not-italic">
+            <p class="text-base font-medium leading-relaxed text-[#261F1B]">
+              {{ info.address }}
+            </p>
+            <p class="mt-1 text-sm leading-relaxed text-[#574C44]">
+              {{ info.locationNote }}.
+            </p>
+          </address>
+
+          <div class="artisan-stitch mt-6 space-y-4 pt-6 text-sm leading-relaxed text-[#261F1B] sm:text-[0.95rem]">
+            <p>
+              <span class="font-semibold">Horários:</span>
+              Check-in às {{ info.checkIn }} e Check-out às {{ info.checkOut }}.
+            </p>
+            <p class="text-[#574C44]">
+              {{ info.dailyRateText }}
+            </p>
+            <p class="text-[#574C44]">
+              {{ info.bookingDirective }}
+            </p>
+          </div>
+
+          <div class="artisan-stitch mt-6 space-y-2 pt-6 text-sm text-[#261F1B]">
+            <p>
+              <span class="font-semibold">WhatsApp e telefone:</span>
+              <a
+                [href]="info.phoneHref"
+                class="ml-1.5 underline decoration-[#8C5E0B]/45 underline-offset-4 transition-colors hover:text-[#A83B2B]"
+              >
+                {{ info.phoneDisplay }}
+              </a>
+            </p>
+            <p>
+              <span class="font-semibold">E-mail:</span>
+              <a
+                [href]="info.emailHref"
+                class="ml-1.5 break-all underline decoration-[#8C5E0B]/45 underline-offset-4 transition-colors hover:text-[#A83B2B] sm:break-normal"
+              >
+                {{ info.email }}
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              [href]="info.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-terracotta inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium"
+            >
+              Reservar pelo WhatsApp
+            </a>
+            <a
+              [href]="info.mapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full border border-[#261F1B] bg-transparent px-6 py-3.5 text-sm font-medium text-[#261F1B] transition-colors hover:bg-[#DFD1BB]"
+            >
+              Como chegar
+            </a>
+          </div>
+
+          <div class="artisan-stitch mt-6 flex flex-wrap gap-x-6 gap-y-2 pt-5 text-sm">
+            <a
+              [href]="info.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#574C44] underline decoration-[#C7B69B] underline-offset-4 transition-colors hover:text-[#A83B2B]"
+            >
+              Instagram {{ info.instagramHandle }}
+            </a>
+            <a
+              [href]="info.linktreeUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-[#574C44] underline decoration-[#C7B69B] underline-offset-4 transition-colors hover:text-[#A83B2B]"
+            >
+              Todos os links oficiais
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 lg:col-span-7">
+        <div class="artisan-card-stone flex w-full overflow-hidden rounded-[20px] p-2.5 sm:p-3">
+          <div class="relative min-h-[340px] w-full flex-1 overflow-hidden rounded-[14px] border border-[#D3C3AA] bg-[#DFD1BB] sm:min-h-[440px]">
+            <iframe
+              [src]="safeMapUrl"
+              title="Mapa de localização da Villa Bem Querer em Mairiporã"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="h-full min-h-[340px] w-full border-0 saturate-[0.92] sepia-[0.12] transition-[filter] duration-500 hover:sepia-0 sm:min-h-[440px]"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
