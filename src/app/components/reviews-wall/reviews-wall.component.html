@@ -1,17 +1,17 @@
 <section id="avaliacoes" appScrollSection class="sage-herbarium relative overflow-x-clip">
   <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#F6F3EC]" aria-hidden="true">
-    <svg viewBox="0 0 1440 36" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
-      <path d="M0,14 C310,36 620,2 960,22 C1190,34 1340,12 1440,18 L1440,36 L0,36 Z" fill="#E6EDE3" />
+    <svg viewBox="0 0 1440 34" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
+      <path d="M0,14 C310,34 620,2 960,20 C1190,32 1340,12 1440,18 L1440,34 L0,34 Z" fill="#E6EDE3" />
     </svg>
   </div>
 
-  <div class="py-9 sm:py-11">
+  <div class="py-8 sm:py-10">
     <div class="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
       <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div class="min-w-0">
-          <p class="font-hand text-[#294734]">Livro de visitas</p>
+          <p class="font-hand hand-warm-light">quem já veio conta</p>
           <h2 class="section-heading mt-1 text-[#1A241E]">
-            Memórias de quem passou por aqui.
+            O carinho de quem passou pela nossa casa.
           </h2>
         </div>
 
@@ -23,7 +23,7 @@
             <div class="flex flex-col gap-1">
               <div class="flex items-center gap-1" role="img" aria-label="Nota 4,9 de 5 estrelas no Google">
                 @for (star of stars; track star) {
-                  <svg width="15" height="15" viewBox="0 0 20 20" fill="#7D5309" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="#8C5E0B" aria-hidden="true">
                     <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
                   </svg>
                 }
@@ -79,7 +79,7 @@
 
     <div
       #reviewsScroller
-      class="rail-scroll mt-6 flex w-full items-stretch gap-4 overflow-x-auto px-4 pb-3 pt-1.5 sm:gap-5 sm:px-8 lg:px-14"
+      class="no-scrollbar mt-5 flex w-full items-stretch gap-4 overflow-x-auto px-4 pb-2 pt-1.5 sm:gap-5 sm:px-8 lg:px-14"
       aria-label="Avaliações verificadas de hóspedes"
     >
       <article
@@ -88,7 +88,7 @@
         <div>
           <div class="flex items-center gap-1" aria-hidden="true">
             @for (star of stars; track star) {
-              <svg width="14" height="14" viewBox="0 0 20 20" fill="#F0C165">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="#F4BD58">
                 <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
               </svg>
             }
@@ -97,7 +97,7 @@
             "{{ featured.text }}"
           </blockquote>
         </div>
-        <p class="mt-4 border-t border-dashed border-[#F0C165]/35 pt-3 text-xs font-semibold tracking-[0.02em] text-[#F0C165]">
+        <p class="mt-4 border-t border-dashed border-[#F4BD58]/35 pt-3 text-xs font-semibold tracking-[0.02em] text-[#F4BD58]">
           {{ featured.author }}
         </p>
       </article>
@@ -111,7 +111,7 @@
           <div>
             <div class="flex items-center gap-1" aria-hidden="true">
               @for (star of stars; track star) {
-                <svg width="14" height="14" viewBox="0 0 20 20" fill="#7D5309">
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="#8C5E0B">
                   <path d="M10 1.6L12.56 6.8L18.3 7.63L14.15 11.67L15.13 17.38L10 14.68L4.87 17.38L5.85 11.67L1.7 7.63L7.44 6.8L10 1.6Z" />
                 </svg>
               }

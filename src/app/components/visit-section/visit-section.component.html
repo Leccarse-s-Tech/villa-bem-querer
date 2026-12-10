@@ -1,16 +1,17 @@
 <section id="visite" appScrollSection class="watercolor-wash relative overflow-x-clip">
   <div class="relative z-10 -mt-px w-full overflow-hidden bg-[#E6EDE3]" aria-hidden="true">
-    <svg viewBox="0 0 1440 34" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
-      <path d="M0,20 C290,4 610,32 950,14 C1190,4 1340,22 1440,16 L1440,34 L0,34 Z" fill="#F6F3EC" />
+    <svg viewBox="0 0 1440 32" preserveAspectRatio="none" class="sierra-divider sierra-divider-motion">
+      <path d="M0,18 C290,4 610,30 950,14 C1190,4 1340,20 1440,14 L1440,32 L0,32 Z" fill="#F6F3EC" />
     </svg>
   </div>
 
-  <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-14">
+  <div class="mx-auto max-w-[1440px] px-4 py-9 sm:px-8 sm:py-11 lg:px-14">
     <div class="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
       <div class="flex min-w-0 flex-col justify-between rounded-[18px] border border-[#C6D2C3] bg-[#E6EDE3] p-5 shadow-[0_18px_36px_-26px_rgba(22,42,29,0.22)] sm:p-6 lg:col-span-5">
         <div>
-          <h2 class="section-heading text-[#1A241E]">
-            Venha passar o próximo fim de semana.
+          <p class="font-hand hand-warm-light">vem passar uns dias</p>
+          <h2 class="section-heading mt-1 text-[#1A241E]">
+            É pertinho e a casa já espera por você.
           </h2>
 
           <address class="mt-4 not-italic">
@@ -22,7 +23,7 @@
             </p>
           </address>
 
-          <div class="mt-4 space-y-2 border-t border-dashed border-[#B8C7B4] pt-4 text-sm leading-relaxed text-[#46534A]">
+          <div class="mt-4 space-y-1.5 border-t border-dashed border-[#B8C7B4] pt-3.5 text-sm leading-relaxed text-[#46534A]">
             <p class="text-[#1A241E]">
               <span class="font-semibold">Check-in às {{ info.checkIn }}</span>
               e
@@ -32,7 +33,7 @@
             <p>{{ info.bookingLine }}</p>
           </div>
 
-          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-dashed border-[#B8C7B4] pt-3.5 text-sm text-[#1A241E]">
+          <div class="mt-3.5 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-dashed border-[#B8C7B4] pt-3.5 text-sm text-[#1A241E]">
             <a
               [href]="info.phoneHref"
               class="font-medium underline decoration-[#294734]/40 underline-offset-4 transition-colors hover:text-[#27636B]"
@@ -54,9 +55,9 @@
               [href]="info.whatsappUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="cta-terracotta inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold"
+              class="cta-terracotta inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold"
             >
-              Reservar pelo WhatsApp
+              Chamar no WhatsApp
             </a>
             <a
               [href]="info.mapsUrl"
@@ -91,7 +92,7 @@
 
       <div class="flex min-w-0 lg:col-span-7">
         <div class="flex w-full rounded-[18px] border border-[#C6D2C3] bg-[#E6EDE3] p-2.5 shadow-[0_18px_36px_-26px_rgba(22,42,29,0.22)]">
-          <div class="relative h-[320px] w-full overflow-hidden rounded-[12px] border border-[#C6D2C3] bg-[#D7E2D6] sm:h-[360px] lg:h-[420px]">
+          <div class="relative h-[350px] w-full overflow-hidden rounded-[12px] border border-[#C6D2C3] bg-[#D7E2D6] sm:h-[380px] lg:h-[415px]">
             <iframe
               [src]="safeMapUrl"
               title="Mapa de localização da Villa Bem Querer em Mairiporã"

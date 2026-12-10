@@ -1,4 +1,4 @@
-<section id="a-vila" appScrollSection class="sage-herbarium relative overflow-x-clip py-11 sm:py-14 lg:py-16">
+<section id="a-vila" appScrollSection class="sage-herbarium relative overflow-x-clip py-10 sm:py-12">
   <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
     <div class="dappled-light-drift absolute -inset-10"></div>
   </div>
@@ -6,26 +6,42 @@
   <div class="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-14">
     <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
       <div class="relative min-w-0 pb-6 sm:pb-5 lg:col-span-7">
-        <div
-          class="rounded-[18px] border border-[#C6D2C3] bg-[#F6F3EC] p-2.5 shadow-[0_22px_46px_-28px_rgba(22,42,29,0.28)] sm:mr-10 sm:p-3"
-        >
-          <div class="overflow-hidden rounded-[12px] bg-[#D7E2D6]">
-            <img
-              [src]="poolPhoto.src"
-              [alt]="poolPhoto.alt"
-              [width]="poolPhoto.width"
-              [height]="poolPhoto.height"
-              loading="lazy"
-              decoding="async"
-              class="analog-photo block aspect-[4/3] w-full object-cover object-[50%_76%]"
+        <div class="relative sm:mr-10">
+          <svg
+            viewBox="0 0 640 480"
+            aria-hidden="true"
+            class="pointer-events-none absolute -inset-3 h-[calc(100%+24px)] w-[calc(100%+24px)]"
+          >
+            <path
+              d="M46 66 C188 26 446 28 592 68 C614 180 612 316 584 422 C442 454 198 450 52 418 C28 310 30 176 46 66 Z"
+              fill="#294734"
+              fill-opacity="0.11"
             />
-          </div>
+            <circle cx="34" cy="96" r="5" fill="#C85A2B" fill-opacity="0.22" />
+            <circle cx="54" cy="436" r="4" fill="#27636B" fill-opacity="0.24" />
+            <circle cx="604" cy="76" r="6" fill="#C85A2B" fill-opacity="0.18" />
+            <circle cx="592" cy="112" r="3" fill="#294734" fill-opacity="0.24" />
+          </svg>
+
+          <img
+            [src]="poolPhoto.src"
+            [alt]="poolPhoto.alt"
+            [width]="poolPhoto.width"
+            [height]="poolPhoto.height"
+            loading="lazy"
+            decoding="async"
+            class="watercolor-mask-pool analog-photo relative z-10 block aspect-[4/3] w-full object-cover object-[50%_78%]"
+          />
         </div>
 
         <div
-          class="herbarium-leaf-parallax absolute bottom-0 right-1 w-[32%] max-w-[185px] rounded-[13px] border border-[#C6D2C3] bg-[#F6F3EC] p-1.5 shadow-[0_20px_38px_-18px_rgba(22,42,29,0.42)] sm:right-2 sm:p-2"
+          class="herbarium-leaf-parallax absolute bottom-0 right-1 z-20 w-[30%] max-w-[172px] rounded-[9px] border border-[#C6D2C3] bg-[#F6F3EC] p-1.5 shadow-[0_18px_36px_-18px_rgba(22,42,29,0.42)] sm:right-2 sm:p-2"
         >
-          <div class="overflow-hidden rounded-[9px]">
+          <div
+            class="pointer-events-none absolute -top-2 left-1/2 h-4 w-14 -translate-x-1/2 -rotate-2 rounded-[2px] border border-[#F6F3EC]/40 bg-[#F4BD58]/55 backdrop-blur-xs"
+            aria-hidden="true"
+          ></div>
+          <div class="overflow-hidden rounded-[6px]">
             <img
               [src]="botanicalPhoto.src"
               [alt]="botanicalPhoto.alt"
@@ -40,41 +56,37 @@
       </div>
 
       <div class="min-w-0 lg:col-span-5">
-        <p class="font-hand text-[#27636B]">Anfitriões da casa</p>
-        <h2 class="section-heading mt-1.5 text-[#1A241E]">
-          Recebidos por Renato e Carol, com jeito de casa de amigo.
+        <p class="font-hand hand-warm-light">um pouco sobre nós</p>
+        <h2 class="section-heading mt-1 text-[#1A241E]">
+          Aqui quem recebe, cozinha e cuida de você somos nós mesmos.
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-[#46534A] sm:text-base">
-          Poucas suítes voltadas para o jardim, piscina ao ar livre em pedra São Tomé e descanso de verdade para casais, famílias ou grupos.
+        <p class="mt-4 text-sm leading-relaxed text-[#46534A] sm:text-[0.98rem]">
+          Eu sou o Renato e, junto com a Carol, cuidamos pessoalmente da Villa Bem Querer. Recebemos poucas suítes por vez para que você se sinta em casa de amigos de verdade, com piscina em pedra São Tomé, jardim silencioso e tempo para descansar.
         </p>
 
-        <div class="mt-5 grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2" role="tablist" aria-label="Acomodações da Villa Bem Querer">
+        <div class="mt-5 flex flex-wrap gap-2.5" role="tablist" aria-label="Acomodações da Villa Bem Querer">
           @for (suite of suites; track suite.name; let i = $index) {
             <button
               type="button"
               role="tab"
               [attr.aria-selected]="activeIndex() === i"
               (click)="selectSuite(i)"
-              class="flex cursor-pointer items-center gap-2.5 rounded-[12px] border px-3.5 py-2.5 text-left text-sm font-medium transition-colors"
-              [class.bg-[#162A1D]]="activeIndex() === i"
+              class="font-editorial cursor-pointer rounded-[8px] border border-dashed px-4 py-2 text-[1.06rem] font-medium leading-none transition-colors"
+              [class.bg-[#B34232]]="activeIndex() === i"
               [class.text-[#F6F3EC]]="activeIndex() === i"
-              [class.border-[#162A1D]]="activeIndex() === i"
+              [class.border-[#F6F3EC]/65]="activeIndex() === i"
+              [class.shadow-xs]="activeIndex() === i"
               [class.bg-[#F6F3EC]]="activeIndex() !== i"
               [class.text-[#1A241E]]="activeIndex() !== i"
-              [class.border-[#C6D2C3]]="activeIndex() !== i"
-              [class.hover:border-[#294734]]="activeIndex() !== i"
+              [class.border-[#9EB09A]]="activeIndex() !== i"
+              [class.hover:border-[#B34232]]="activeIndex() !== i"
             >
-              <span
-                class="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-[#F6F3EC]/70"
-                [style.background-color]="suite.swatch"
-                aria-hidden="true"
-              ></span>
-              <span class="font-editorial text-[1.15rem] leading-none">{{ suite.name }}</span>
+              {{ suite.name }}
             </button>
           }
         </div>
 
-        <div class="mt-3.5 rounded-[12px] border border-[#C6D2C3] bg-[#F6F3EC]/90 p-4">
+        <div class="mt-4 border-l-2 border-dashed border-[#B34232]/55 pl-4">
           <p class="text-sm leading-relaxed text-[#46534A]">
             {{ info.suiteSharedNote }}
           </p>
@@ -82,9 +94,9 @@
             [href]="suites[activeIndex()].whatsappUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#27636B] underline decoration-[#27636B]/45 underline-offset-4 transition-colors hover:text-[#162A1D]"
+            class="mt-2 inline-flex items-center text-xs font-semibold text-[#B34232] underline decoration-[#B34232]/45 underline-offset-4 transition-colors hover:text-[#162A1D]"
           >
-            <span>Consultar datas para {{ suites[activeIndex()].name }}</span>
+            Perguntar disponibilidade para {{ suites[activeIndex()].name }}
           </a>
         </div>
       </div>

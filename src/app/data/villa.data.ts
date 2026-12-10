@@ -12,21 +12,16 @@ export interface EditorialItem {
 
 export interface BotanicalSuite {
   readonly name: string;
-  readonly swatch: string;
   readonly whatsappUrl: string;
 }
 
-export interface NaturePillar {
+export interface MosaicExperience {
+  readonly photo: PhotoAsset;
+  readonly handNote: string;
   readonly title: string;
   readonly description: string;
-  readonly variant: 'sage' | 'forest' | 'sun';
-}
-
-export interface AlbumSlide {
-  readonly photo: PhotoAsset;
-  readonly objectPosition: string;
-  readonly tiltClass: string;
-  readonly arched: boolean;
+  readonly wide: boolean;
+  readonly row: 1 | 2;
 }
 
 export interface GuestReview {
@@ -46,16 +41,17 @@ export const VILLA_INFO = {
   whatsappUrl:
     WHATSAPP_BASE +
     encodeURIComponent(
-      'Olá, Renato e Carol! Gostaria de consultar disponibilidade na Villa Bem Querer.',
+      'Olá, Renato e Carol! Vi o site da Villa Bem Querer e gostaria de conversar sobre datas disponíveis.',
     ),
   email: 'villabemquerer@gmail.com',
   emailHref: 'mailto:villabemquerer@gmail.com',
   checkIn: '15:00',
   checkOut: '11:00',
   suiteSharedNote:
-    'Quartos silenciosos, estacionamento privativo, Wi-Fi gratuito e café da manhã incluído na estadia.',
+    'Quartos limpos e silenciosos, estacionamento privativo, Wi-Fi gratuito e café da manhã incluído.',
   dailyRateLine: 'Diárias a partir de R$ 390 com café da manhã incluído.',
-  bookingLine: 'Hospedagem, refeições, Day Spa e eventos funcionam sob reserva prévia.',
+  bookingLine:
+    'Hospedagem, refeições, Day Spa e eventos funcionam sob combinação prévia no WhatsApp.',
   rating: '4.9',
   reviewCount: 160,
   mapsUrl:
@@ -71,38 +67,34 @@ export const VILLA_INFO = {
 export const BOTANICAL_SUITES: readonly BotanicalSuite[] = [
   {
     name: 'Lavanda',
-    swatch: '#7D6BA1',
     whatsappUrl:
       WHATSAPP_BASE +
       encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Lavanda na Villa Bem Querer.',
+        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Lavanda na Villa Bem Querer.',
       ),
   },
   {
     name: 'Camomila',
-    swatch: '#C58824',
     whatsappUrl:
       WHATSAPP_BASE +
       encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Camomila na Villa Bem Querer.',
+        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Camomila na Villa Bem Querer.',
       ),
   },
   {
     name: 'Girassol externo',
-    swatch: '#D49B2A',
     whatsappUrl:
       WHATSAPP_BASE +
       encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da acomodação Girassol externo na Villa Bem Querer.',
+        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para o Girassol externo na Villa Bem Querer.',
       ),
   },
   {
     name: 'Suíte',
-    swatch: '#294734',
     whatsappUrl:
       WHATSAPP_BASE +
       encodeURIComponent(
-        'Olá, Renato e Carol! Gostaria de consultar disponibilidade da Suíte na Villa Bem Querer.',
+        'Olá, Renato e Carol! Gostaria de perguntar sobre disponibilidade para a Suíte na Villa Bem Querer.',
       ),
   },
 ];
@@ -110,39 +102,21 @@ export const BOTANICAL_SUITES: readonly BotanicalSuite[] = [
 export const TABLE_MOMENTS: readonly EditorialItem[] = [
   {
     title: 'Café da manhã',
-    description: 'Pães saídos do forno e bolo de fubá acompanhando o canto dos pássaros.',
+    description: 'Pães feitos aqui e bolo de fubá quentinho acompanhando o canto dos pássaros.',
   },
   {
     title: 'Noite da pizza',
     description:
-      'Massa napolitana de fermentação natural assada na hora para dividir com vinho.',
+      'Massa napolitana de fermentação natural assada na hora para dividir com um bom vinho.',
   },
   {
     title: 'Chopp da casa',
-    description: 'Receitas autorais brassadas na própria pousada e servidas bem geladas.',
+    description: 'Receitas próprias brassadas por mim aqui na Villa, servidas bem geladas à mesa.',
   },
   {
-    title: 'Fogão a lenha',
+    title: 'Fogão a lenha e noites especiais',
     description:
-      'Almoços fartos, massas frescas e noites de hambúrguer preparados sob combinação.',
-  },
-];
-
-export const NATURE_PILLARS: readonly NaturePillar[] = [
-  {
-    title: 'Day Spa e massagens',
-    description: 'Tratamentos corporais que soltam o cansaço da rotina e renovam a energia.',
-    variant: 'sage',
-  },
-  {
-    title: 'Lago, trilhas e pomar',
-    description: 'Caminhadas leves entre árvores frutíferas, pesca tranquila e redes no jardim.',
-    variant: 'forest',
-  },
-  {
-    title: 'Eventos exclusivos',
-    description: 'Comemorações intimistas e encontros de família com atenção dedicada.',
-    variant: 'sun',
+      'Almoços fartos, massas frescas e noite do hambúrguer combinados direto com a gente.',
   },
 ];
 
@@ -203,30 +177,38 @@ export const PHOTOS = {
   },
 } as const satisfies Record<string, PhotoAsset>;
 
-export const ALBUM_SLIDES: readonly AlbumSlide[] = [
-  {
-    photo: PHOTOS.verandaGarden,
-    objectPosition: 'object-[50%_62%]',
-    tiltClass: 'album-card-tilt-1',
-    arched: false,
-  },
+export const MOSAIC_EXPERIENCES: readonly MosaicExperience[] = [
   {
     photo: PHOTOS.forestLake,
-    objectPosition: 'object-[50%_34%]',
-    tiltClass: 'album-card-tilt-2',
-    arched: true,
+    handNote: 'pé no mato',
+    title: 'Lago, trilhas e pomar',
+    description: 'Caminhadas sob a mata, pesca tranquila e sombra para ler ou cochilar.',
+    wide: true,
+    row: 1,
   },
   {
     photo: PHOTOS.whiteFlowersWall,
-    objectPosition: 'object-[42%_24%] scale-[1.06]',
-    tiltClass: 'album-card-tilt-3',
-    arched: false,
+    handNote: 'para cuidar do corpo',
+    title: 'Day Spa e massagens',
+    description: 'Tratamentos corporais reservados para soltar o cansaço da semana.',
+    wide: false,
+    row: 1,
+  },
+  {
+    photo: PHOTOS.verandaGarden,
+    handNote: 'no seu tempo',
+    title: 'Varanda e jardim',
+    description: 'Caminhos de pedra, flores tropicais e cantinhos tranquilos para prosear.',
+    wide: false,
+    row: 2,
   },
   {
     photo: PHOTOS.orchardForest,
-    objectPosition: 'object-[50%_52%]',
-    tiltClass: 'album-card-tilt-4',
-    arched: false,
+    handNote: 'com quem você ama',
+    title: 'Eventos exclusivos',
+    description: 'Comemorações intimistas e encontros de família preparados sob medida.',
+    wide: true,
+    row: 2,
   },
 ];
 
