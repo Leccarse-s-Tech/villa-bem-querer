@@ -38,7 +38,7 @@ export const VILLA_INFO = {
   mapsUrl:
     'https://www.google.com/maps/place/Villa+Bem+Querer+-+Hospedaria%7CComida+e+Cerveja+Artesanal%7CTratamentos+Corporais%7CViv%C3%AAncias%7CEventos+Exclusivos%7CMairipor%C3%A3/@-23.3160213,-46.5422403,17z/data=!4m9!3m8!1s0x94ceeda9ff0b12c5:0xfbec1821cb4c9d3e!5m2!4m1!1i2!8m2!3d-23.3160213!4d-46.5422403!16s%2Fg%2F11v66c7bpy?entry=ttu',
   mapsEmbedUrl:
-    'https://maps.google.com/maps?q=Villa%20Bem%20Querer%2C%20R.%20Torajiro%20Torigoe%2C%2073%20-%20Mairipor%C3%A3%2C%20SP&ll=-23.3160213,-46.5422403&z=15&output=embed&hl=pt-BR',
+    'https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sVilla+Bem+Querer,+R.+Torajiro+Torigoe,+73+-+Mairipor%C3%A3,+SP!6i15!3m1!1spt-BR!5m1!1spt-BR',
   instagramHandle: '@villabemquerer',
   instagramUrl: 'https://instagram.com/villabemquerer',
   facebookUrl: 'https://www.facebook.com/profile.php?id=100095278526820',
